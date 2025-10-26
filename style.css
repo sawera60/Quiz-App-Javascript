@@ -1,0 +1,169 @@
+:root {
+  /* --- Color Palette: Modern Blue and Energetic Orange --- */
+  --primary-color: #0077B6;
+  --secondary-color: #0096C7;
+  --text-color: #1A1A1A;
+  --background-color: #F0F4F8;
+  --next-btn-color: #FF7700;
+  --correct-color: #38A3A5;
+  --incorrect-color: #EF5B5B;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--background-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px; /* Add padding to body to prevent quiz touching screen edges */
+}
+
+.main {
+  background-color: white;
+  width: 90%;
+  max-width: 600px;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.main h1 {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  font-weight: 700;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.quiz h2 {
+  font-size: 1.3rem;
+  color: var(--text-color);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.btn {
+  background: white;
+  color: var(--text-color);
+  font-weight: 500;
+  width: 100%;
+  border: 1px solid #ccc;
+  padding: 14px;
+  margin: 10px 0;
+  text-align: left;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.btn:hover:not([disabled]) {
+  background: var(--secondary-color);
+  color: #fff;
+  border-color: var(--secondary-color);
+  transform: translateY(-2px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* Specific styles for correct/incorrect answers */
+.btn.correct {
+  background: var(--correct-color);
+  color: white;
+  border-color: var(--correct-color);
+  font-weight: 600;
+}
+
+.btn.incorrect {
+  background: var(--incorrect-color);
+  color: white;
+  border-color: var(--incorrect-color);
+}
+
+#next-btn {
+  background: var(--next-btn-color);
+  color: #fff;
+  font-weight: 600;
+  width: 150px;
+  border: none;
+  padding: 12px 20px;
+  margin: 30px auto 0;
+  border-radius: 8px;
+  cursor: pointer;
+  display: block;
+  text-align: center;
+  transition: background-color 0.2s;
+  box-shadow: 0 4px 10px rgba(255, 119, 0, 0.4);
+}
+
+#next-btn:hover {
+  background: #E56600;
+}
+
+#next-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------- */
+/* RESPONSIVE DESIGN (Media Queries)          */
+/* ---------------------------------------------------- */
+
+/* Styles for smaller screens (e.g., phones) */
+@media (max-width: 768px) {
+  /* Reduce padding on the main container */
+  .main {
+    padding: 20px;
+    margin: 20px auto; /* Ensure some vertical margin on smaller screens */
+  }
+
+  /* Adjust font sizes for a better fit */
+  .main h1 {
+    font-size: 1.5rem;
+    padding-bottom: 15px;
+  }
+
+  .quiz h2 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+  }
+  
+  /* Make answer buttons slightly less tall and use less margin */
+  .btn {
+    padding: 12px;
+    font-size: 0.95rem;
+    margin: 8px 0;
+  }
+}
+
+/* Styles for very small screens (e.g., older or smaller phones) */
+@media (max-width: 480px) {
+  /* Make main title even smaller */
+  .main h1 {
+    font-size: 1.3rem;
+  }
+
+  /* Keep next button width but make it fit better */
+  #next-btn {
+    width: 100%; /* Make the button full width on small screens */
+    max-width: 150px; /* But keep a maximum size */
+    margin-top: 20px;
+  }
+}
